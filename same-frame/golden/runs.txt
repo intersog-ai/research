@@ -1,0 +1,30 @@
+g01 load kyoto.cty 1 4800
+g02 load haight.cty 1 4800
+g03 load kobe.cty 1 4800
+g04 load joffburg.cty 1 4800
+g05 load badnews.cty 1 4800
+g06 load happisle.cty 1 4800
+g07 load yokohama.cty 1 4800
+g08 load radial.cty 1 4800
+g09 gen 1 800
+g10 gen 2 800
+g11 gen 3 800
+g12 genbuild 7 9600
+g13 dis_load haight.cty 5 4800
+g14 dis_genbuild 7 9600
+g15 anim_dis_load badnews.cty 1 4800
+g16 anim_dis_load kyoto.cty 1 4800
+g17 dis_genfuzz1 11 8000
+g18 dis_genfuzz2 12 8000
+g19 dis_loadfuzz3 haight.cty 3 8000
+g20 anim_dis_loadfuzz4 kobe.cty 4 8000
+g21 dis_genfuzz5 15 8000
+g22 load yokohama.cty 9 48000
+g23 scen 1 1 4800
+g24 scen 2 1 4800
+g25 scen 3 1 4800
+g26 scen 4 1 4800
+g27 scen 5 1 4800
+g28 scen 6 1 4800
+g29 scen 7 1 4800
+g30 scen 8 1 4800

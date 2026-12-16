@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Same Frame</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%23152234%22/%3E%3Crect x=%223%22 y=%226%22 width=%224%22 height=%227%22 fill=%22%23ffd400%22/%3E%3Crect x=%229%22 y=%223%22 width=%224%22 height=%2210%22 fill=%22%233f7fff%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b data-appname>Same Frame</b><span class="sub">A 1989 city simulator, rewritten in TypeScript by AI agents</span></div>
+  <div class="stats">
+    <div><label>City</label><span id="cityname">-</span></div>
+    <div><label>Date</label><span id="date">-</span></div>
+    <div><label>Funds</label><span id="funds">-</span></div>
+    <div><label>Population</label><span id="pop">-</span></div>
+    <div><label>Score</label><span id="score">-</span></div>
+    <div class="demand" title="Demand: residential, commercial, industrial"><label>R C I</label><div class="bars"><i id="dr" class="r"></i><i id="dc" class="c"></i><i id="di" class="i"></i></div></div>
+  </div>
+  <div class="ctl">
+    <button class="spd" data-s="0" title="Pause (space)">II</button><button class="spd" data-s="1">1</button><button class="spd" data-s="2">2</button><button class="spd" data-s="3">3</button><button class="spd" data-s="4" title="Turbo: 8 sim frames per tick">4</button>
+    <button id="about" title="About">?</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <div id="tools" class="tools"></div>
+    <div id="toolname" class="toolname"></div>
+    <canvas id="mini" width="240" height="200"></canvas>
+    <label class="row">Map layer
+      <select id="overlay"><option value="none">City</option><option value="power">Power</option><option value="pop">Population density</option><option value="traffic">Traffic</option><option value="pollution">Pollution</option><option value="crime">Crime</option><option value="land">Land value</option></select>
+    </label>
+    <label class="row">Start from
+      <select id="city"><option value="">Choose…</option><option value="new">New random map</option><option value="kyoto.cty">Sample city 1</option><option value="haight.cty">Sample city 2</option><option value="kobe.cty">Sample city 3</option><option value="joffburg.cty">Sample city 4</option><option value="happisle.cty">Sample city 5</option><option value="yokohama.cty">Sample city 6</option><option value="radial.cty">Sample city 7</option><option value="badnews.cty">Sample city 8</option><optgroup label="Scenarios"><option value="scen1">Dullsville, 1900</option><option value="scen2">San Francisco, 1906</option><option value="scen3">Hamburg, 1944</option><option value="scen4">Bern, 1965</option><option value="scen5">Tokyo, 1957</option><option value="scen6">Detroit, 1972</option><option value="scen7">Boston, 2010</option><option value="scen8">Rio de Janeiro, 2047</option></optgroup></select>
+    </label>
+    <div class="row"><button id="newcity">New map</button><label><input type="checkbox" id="dis"> Disasters</label></div>
+    <div class="row">Tax <button id="taxdn">−</button><span id="tax">7%</span><button id="taxup">+</button></div>
+    <p class="hint">Click to build. Drag roads, rails, wires. Right-drag or shift-drag to pan, wheel to zoom.</p>
+  </aside>
+  <section class="stage"><canvas id="view"></canvas><div id="msg" class="msg"></div></section>
+</main>
+<div id="aboutbox" class="about">
+  <div class="card">
+    <h2 data-appname>Same Frame</h2>
+    <p>This is a city simulation from 1989, running in your browser. Its simulation core was rewritten from the original C into TypeScript by AI agents. Every frame was checked against the original code, which was compiled and run as a reference.</p>
+    <p>The game code was released as free software under the GNU General Public License v3 in 2008. This version is free software under the same licence. Source code, test runs and the full research notes are in the repository.</p>
+    <p>Not affiliated with or endorsed by Electronic Arts. Original game design by Will Wright. Open-source release by Electronic Arts, with Don Hopkins.</p>
+    <p class="small">Research run R1 by Intersog Labs. <a href="NOTICE.md">Notice</a> · <a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence (GPLv3)</a> · Source: <a id="srclink" href="https://github.com/intersog-ai/research/tree/main/same-frame">github.com/intersog-ai/research/tree/main/same-frame</a></p>
+    <button id="aboutclose">Close</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
