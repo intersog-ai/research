@@ -1,4 +1,4 @@
-# Hunter: an unofficial remake of the original Doom, with an AI as the opponent
+# Hunter: an unofficial remake of the original Doom, with Claude as the opponent
 
 Research run R2. Play it in a browser: https://canyoubeatai.app/hunter/
 
