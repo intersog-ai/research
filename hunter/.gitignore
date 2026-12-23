@@ -1,0 +1,5 @@
+node_modules/
+web/g3d/dist/
+upstream/
+oracle/build/
+oracle/wad/*.wad

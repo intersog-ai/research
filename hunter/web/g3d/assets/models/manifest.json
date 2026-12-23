@@ -1,0 +1,2065 @@
+{
+ "version": 1,
+ "fps": 35,
+ "license": "models and textures CC BY 4.0 Intersog; builder code GPLv2",
+ "conventions": {
+  "actors": "glTF Y-up, 1 unit = 1 map unit, facing +X at map angle 0, origin at the feet (bottom of bbox)",
+  "weapons": "viewmodel space = three.js camera space: eye at origin, forward -Z, right +X, up +Y; add as a child of the camera",
+  "state_mapping": "clip time = (t0 + tics already spent in the state) / 35; t0 null = free-running loop; loop=false clips clamp on their last frame; reverse=true plays the clip backwards; flash=true shows node muzzle_flash while in that state",
+  "textures": "baseColor, ORM (R=AO, G=roughness, B=metal), normal, emissive (KHR_materials_emissive_strength); WebP (EXT_texture_webp)"
+ },
+ "actors": {
+  "MT_POSSESSED": {
+   "glb": "trooper_rifle.glb",
+   "radius": 20.0,
+   "height": 56.0,
+   "clips": {
+    "idle": 70,
+    "walk": 32,
+    "attack": 26,
+    "pain": 8,
+    "death": 24,
+    "xdeath": 44
+   },
+   "muzzle_flash_node": "muzzle_flash",
+   "states": {
+    "S_POSS_RUN1": {
+     "clip": "walk",
+     "t0": 0,
+     "loop": true
+    },
+    "S_POSS_RUN2": {
+     "clip": "walk",
+     "t0": 4,
+     "loop": true
+    },
+    "S_POSS_RUN3": {
+     "clip": "walk",
+     "t0": 8,
+     "loop": true
+    },
+    "S_POSS_RUN4": {
+     "clip": "walk",
+     "t0": 12,
+     "loop": true
+    },
+    "S_POSS_RUN5": {
+     "clip": "walk",
+     "t0": 16,
+     "loop": true
+    },
+    "S_POSS_RUN6": {
+     "clip": "walk",
+     "t0": 20,
+     "loop": true
+    },
+    "S_POSS_RUN7": {
+     "clip": "walk",
+     "t0": 24,
+     "loop": true
+    },
+    "S_POSS_RUN8": {
+     "clip": "walk",
+     "t0": 28,
+     "loop": true
+    },
+    "S_POSS_STND": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_POSS_STND2": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_POSS_ATK1": {
+     "clip": "attack",
+     "t0": 0,
+     "loop": false
+    },
+    "S_POSS_ATK2": {
+     "clip": "attack",
+     "t0": 10,
+     "loop": false,
+     "flash": true
+    },
+    "S_POSS_ATK3": {
+     "clip": "attack",
+     "t0": 18,
+     "loop": false
+    },
+    "S_POSS_PAIN": {
+     "clip": "pain",
+     "t0": 0,
+     "loop": false
+    },
+    "S_POSS_PAIN2": {
+     "clip": "pain",
+     "t0": 3,
+     "loop": false
+    },
+    "S_POSS_DIE1": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false
+    },
+    "S_POSS_DIE2": {
+     "clip": "death",
+     "t0": 5,
+     "loop": false
+    },
+    "S_POSS_DIE3": {
+     "clip": "death",
+     "t0": 10,
+     "loop": false
+    },
+    "S_POSS_DIE4": {
+     "clip": "death",
+     "t0": 15,
+     "loop": false
+    },
+    "S_POSS_DIE5": {
+     "clip": "death",
+     "t0": 20,
+     "loop": false
+    },
+    "S_POSS_XDIE1": {
+     "clip": "xdeath",
+     "t0": 0,
+     "loop": false
+    },
+    "S_POSS_XDIE2": {
+     "clip": "xdeath",
+     "t0": 5,
+     "loop": false
+    },
+    "S_POSS_XDIE3": {
+     "clip": "xdeath",
+     "t0": 10,
+     "loop": false
+    },
+    "S_POSS_XDIE4": {
+     "clip": "xdeath",
+     "t0": 15,
+     "loop": false
+    },
+    "S_POSS_XDIE5": {
+     "clip": "xdeath",
+     "t0": 20,
+     "loop": false
+    },
+    "S_POSS_XDIE6": {
+     "clip": "xdeath",
+     "t0": 25,
+     "loop": false
+    },
+    "S_POSS_XDIE7": {
+     "clip": "xdeath",
+     "t0": 30,
+     "loop": false
+    },
+    "S_POSS_XDIE8": {
+     "clip": "xdeath",
+     "t0": 35,
+     "loop": false
+    },
+    "S_POSS_XDIE9": {
+     "clip": "xdeath",
+     "t0": 40,
+     "loop": false
+    },
+    "S_POSS_RAISE1": {
+     "clip": "death",
+     "t0": 15,
+     "loop": false,
+     "reverse": true
+    },
+    "S_POSS_RAISE2": {
+     "clip": "death",
+     "t0": 10,
+     "loop": false,
+     "reverse": true
+    },
+    "S_POSS_RAISE3": {
+     "clip": "death",
+     "t0": 5,
+     "loop": false,
+     "reverse": true
+    },
+    "S_POSS_RAISE4": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false,
+     "reverse": true
+    }
+   },
+   "ranges": [
+    {
+     "from": "S_POSS_RUN1",
+     "to": "S_POSS_RUN8",
+     "clip": "walk",
+     "loop": true,
+     "tics": 32
+    },
+    {
+     "from": "S_POSS_STND",
+     "to": "S_POSS_STND2",
+     "clip": "idle",
+     "loop": true,
+     "tics": 20
+    },
+    {
+     "from": "S_POSS_ATK1",
+     "to": "S_POSS_ATK3",
+     "clip": "attack",
+     "loop": false,
+     "tics": 26
+    },
+    {
+     "from": "S_POSS_PAIN",
+     "to": "S_POSS_PAIN2",
+     "clip": "pain",
+     "loop": false,
+     "tics": 6
+    },
+    {
+     "from": "S_POSS_DIE1",
+     "to": "S_POSS_DIE5",
+     "clip": "death",
+     "loop": false,
+     "tics": 20
+    },
+    {
+     "from": "S_POSS_XDIE1",
+     "to": "S_POSS_XDIE9",
+     "clip": "xdeath",
+     "loop": false,
+     "tics": 40
+    },
+    {
+     "from": "S_POSS_RAISE1",
+     "to": "S_POSS_RAISE4",
+     "clip": "death",
+     "loop": false,
+     "tics": 20,
+     "reverse": true
+    }
+   ],
+   "bytes": 1658028
+  },
+  "MT_SHOTGUY": {
+   "glb": "trooper_shotgun.glb",
+   "radius": 20.0,
+   "height": 56.0,
+   "clips": {
+    "idle": 70,
+    "walk": 24,
+    "attack": 30,
+    "pain": 8,
+    "death": 24,
+    "xdeath": 44
+   },
+   "muzzle_flash_node": "muzzle_flash",
+   "states": {
+    "S_SPOS_RUN1": {
+     "clip": "walk",
+     "t0": 0,
+     "loop": true
+    },
+    "S_SPOS_RUN2": {
+     "clip": "walk",
+     "t0": 3,
+     "loop": true
+    },
+    "S_SPOS_RUN3": {
+     "clip": "walk",
+     "t0": 6,
+     "loop": true
+    },
+    "S_SPOS_RUN4": {
+     "clip": "walk",
+     "t0": 9,
+     "loop": true
+    },
+    "S_SPOS_RUN5": {
+     "clip": "walk",
+     "t0": 12,
+     "loop": true
+    },
+    "S_SPOS_RUN6": {
+     "clip": "walk",
+     "t0": 15,
+     "loop": true
+    },
+    "S_SPOS_RUN7": {
+     "clip": "walk",
+     "t0": 18,
+     "loop": true
+    },
+    "S_SPOS_RUN8": {
+     "clip": "walk",
+     "t0": 21,
+     "loop": true
+    },
+    "S_SPOS_STND": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_SPOS_STND2": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_SPOS_ATK1": {
+     "clip": "attack",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SPOS_ATK2": {
+     "clip": "attack",
+     "t0": 10,
+     "loop": false,
+     "flash": true
+    },
+    "S_SPOS_ATK3": {
+     "clip": "attack",
+     "t0": 20,
+     "loop": false
+    },
+    "S_SPOS_PAIN": {
+     "clip": "pain",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SPOS_PAIN2": {
+     "clip": "pain",
+     "t0": 3,
+     "loop": false
+    },
+    "S_SPOS_DIE1": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SPOS_DIE2": {
+     "clip": "death",
+     "t0": 5,
+     "loop": false
+    },
+    "S_SPOS_DIE3": {
+     "clip": "death",
+     "t0": 10,
+     "loop": false
+    },
+    "S_SPOS_DIE4": {
+     "clip": "death",
+     "t0": 15,
+     "loop": false
+    },
+    "S_SPOS_DIE5": {
+     "clip": "death",
+     "t0": 20,
+     "loop": false
+    },
+    "S_SPOS_XDIE1": {
+     "clip": "xdeath",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SPOS_XDIE2": {
+     "clip": "xdeath",
+     "t0": 5,
+     "loop": false
+    },
+    "S_SPOS_XDIE3": {
+     "clip": "xdeath",
+     "t0": 10,
+     "loop": false
+    },
+    "S_SPOS_XDIE4": {
+     "clip": "xdeath",
+     "t0": 15,
+     "loop": false
+    },
+    "S_SPOS_XDIE5": {
+     "clip": "xdeath",
+     "t0": 20,
+     "loop": false
+    },
+    "S_SPOS_XDIE6": {
+     "clip": "xdeath",
+     "t0": 25,
+     "loop": false
+    },
+    "S_SPOS_XDIE7": {
+     "clip": "xdeath",
+     "t0": 30,
+     "loop": false
+    },
+    "S_SPOS_XDIE8": {
+     "clip": "xdeath",
+     "t0": 35,
+     "loop": false
+    },
+    "S_SPOS_XDIE9": {
+     "clip": "xdeath",
+     "t0": 40,
+     "loop": false
+    },
+    "S_SPOS_RAISE1": {
+     "clip": "death",
+     "t0": 20,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SPOS_RAISE2": {
+     "clip": "death",
+     "t0": 15,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SPOS_RAISE3": {
+     "clip": "death",
+     "t0": 10,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SPOS_RAISE4": {
+     "clip": "death",
+     "t0": 5,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SPOS_RAISE5": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false,
+     "reverse": true
+    }
+   },
+   "ranges": [
+    {
+     "from": "S_SPOS_RUN1",
+     "to": "S_SPOS_RUN8",
+     "clip": "walk",
+     "loop": true,
+     "tics": 24
+    },
+    {
+     "from": "S_SPOS_STND",
+     "to": "S_SPOS_STND2",
+     "clip": "idle",
+     "loop": true,
+     "tics": 20
+    },
+    {
+     "from": "S_SPOS_ATK1",
+     "to": "S_SPOS_ATK3",
+     "clip": "attack",
+     "loop": false,
+     "tics": 30
+    },
+    {
+     "from": "S_SPOS_PAIN",
+     "to": "S_SPOS_PAIN2",
+     "clip": "pain",
+     "loop": false,
+     "tics": 6
+    },
+    {
+     "from": "S_SPOS_DIE1",
+     "to": "S_SPOS_DIE5",
+     "clip": "death",
+     "loop": false,
+     "tics": 20
+    },
+    {
+     "from": "S_SPOS_XDIE1",
+     "to": "S_SPOS_XDIE9",
+     "clip": "xdeath",
+     "loop": false,
+     "tics": 40
+    },
+    {
+     "from": "S_SPOS_RAISE1",
+     "to": "S_SPOS_RAISE5",
+     "clip": "death",
+     "loop": false,
+     "tics": 25,
+     "reverse": true
+    }
+   ],
+   "bytes": 1683644
+  },
+  "MT_CHAINGUY": {
+   "glb": "heavy_gunner.glb",
+   "radius": 20.0,
+   "height": 56.0,
+   "clips": {
+    "idle": 70,
+    "walk": 24,
+    "attack": 10,
+    "attack_loop": 9,
+    "pain": 8,
+    "death": 24,
+    "xdeath": 44
+   },
+   "muzzle_flash_node": "muzzle_flash",
+   "states": {
+    "S_CPOS_RUN1": {
+     "clip": "walk",
+     "t0": 0,
+     "loop": true
+    },
+    "S_CPOS_RUN2": {
+     "clip": "walk",
+     "t0": 3,
+     "loop": true
+    },
+    "S_CPOS_RUN3": {
+     "clip": "walk",
+     "t0": 6,
+     "loop": true
+    },
+    "S_CPOS_RUN4": {
+     "clip": "walk",
+     "t0": 9,
+     "loop": true
+    },
+    "S_CPOS_RUN5": {
+     "clip": "walk",
+     "t0": 12,
+     "loop": true
+    },
+    "S_CPOS_RUN6": {
+     "clip": "walk",
+     "t0": 15,
+     "loop": true
+    },
+    "S_CPOS_RUN7": {
+     "clip": "walk",
+     "t0": 18,
+     "loop": true
+    },
+    "S_CPOS_RUN8": {
+     "clip": "walk",
+     "t0": 21,
+     "loop": true
+    },
+    "S_CPOS_STND": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_CPOS_STND2": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_CPOS_ATK1": {
+     "clip": "attack",
+     "t0": 0,
+     "loop": false
+    },
+    "S_CPOS_ATK2": {
+     "clip": "attack_loop",
+     "t0": 0,
+     "loop": true,
+     "flash": true
+    },
+    "S_CPOS_ATK3": {
+     "clip": "attack_loop",
+     "t0": 4,
+     "loop": true,
+     "flash": true
+    },
+    "S_CPOS_ATK4": {
+     "clip": "attack_loop",
+     "t0": 8,
+     "loop": true
+    },
+    "S_CPOS_PAIN": {
+     "clip": "pain",
+     "t0": 0,
+     "loop": false
+    },
+    "S_CPOS_PAIN2": {
+     "clip": "pain",
+     "t0": 3,
+     "loop": false
+    },
+    "S_CPOS_DIE1": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false
+    },
+    "S_CPOS_DIE2": {
+     "clip": "death",
+     "t0": 5,
+     "loop": false
+    },
+    "S_CPOS_DIE3": {
+     "clip": "death",
+     "t0": 10,
+     "loop": false
+    },
+    "S_CPOS_DIE4": {
+     "clip": "death",
+     "t0": 15,
+     "loop": false
+    },
+    "S_CPOS_DIE5": {
+     "clip": "death",
+     "t0": 20,
+     "loop": false
+    },
+    "S_CPOS_DIE6": {
+     "clip": "death",
+     "t0": 25,
+     "loop": false
+    },
+    "S_CPOS_DIE7": {
+     "clip": "death",
+     "t0": 30,
+     "loop": false
+    },
+    "S_CPOS_XDIE1": {
+     "clip": "xdeath",
+     "t0": 0,
+     "loop": false
+    },
+    "S_CPOS_XDIE2": {
+     "clip": "xdeath",
+     "t0": 5,
+     "loop": false
+    },
+    "S_CPOS_XDIE3": {
+     "clip": "xdeath",
+     "t0": 10,
+     "loop": false
+    },
+    "S_CPOS_XDIE4": {
+     "clip": "xdeath",
+     "t0": 15,
+     "loop": false
+    },
+    "S_CPOS_XDIE5": {
+     "clip": "xdeath",
+     "t0": 20,
+     "loop": false
+    },
+    "S_CPOS_XDIE6": {
+     "clip": "xdeath",
+     "t0": 25,
+     "loop": false
+    },
+    "S_CPOS_RAISE1": {
+     "clip": "death",
+     "t0": 30,
+     "loop": false,
+     "reverse": true
+    },
+    "S_CPOS_RAISE2": {
+     "clip": "death",
+     "t0": 25,
+     "loop": false,
+     "reverse": true
+    },
+    "S_CPOS_RAISE3": {
+     "clip": "death",
+     "t0": 20,
+     "loop": false,
+     "reverse": true
+    },
+    "S_CPOS_RAISE4": {
+     "clip": "death",
+     "t0": 15,
+     "loop": false,
+     "reverse": true
+    },
+    "S_CPOS_RAISE5": {
+     "clip": "death",
+     "t0": 10,
+     "loop": false,
+     "reverse": true
+    },
+    "S_CPOS_RAISE6": {
+     "clip": "death",
+     "t0": 5,
+     "loop": false,
+     "reverse": true
+    },
+    "S_CPOS_RAISE7": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false,
+     "reverse": true
+    }
+   },
+   "ranges": [
+    {
+     "from": "S_CPOS_RUN1",
+     "to": "S_CPOS_RUN8",
+     "clip": "walk",
+     "loop": true,
+     "tics": 24
+    },
+    {
+     "from": "S_CPOS_STND",
+     "to": "S_CPOS_STND2",
+     "clip": "idle",
+     "loop": true,
+     "tics": 20
+    },
+    {
+     "from": "S_CPOS_ATK1",
+     "to": "S_CPOS_ATK1",
+     "clip": "attack",
+     "loop": false,
+     "tics": 10
+    },
+    {
+     "from": "S_CPOS_PAIN",
+     "to": "S_CPOS_PAIN2",
+     "clip": "pain",
+     "loop": false,
+     "tics": 6
+    },
+    {
+     "from": "S_CPOS_DIE1",
+     "to": "S_CPOS_DIE7",
+     "clip": "death",
+     "loop": false,
+     "tics": 30
+    },
+    {
+     "from": "S_CPOS_XDIE1",
+     "to": "S_CPOS_XDIE6",
+     "clip": "xdeath",
+     "loop": false,
+     "tics": 25
+    },
+    {
+     "from": "S_CPOS_RAISE1",
+     "to": "S_CPOS_RAISE7",
+     "clip": "death",
+     "loop": false,
+     "tics": 35,
+     "reverse": true
+    },
+    {
+     "from": "S_CPOS_ATK2",
+     "to": "S_CPOS_ATK4",
+     "clip": "attack_loop",
+     "loop": true,
+     "tics": 9
+    }
+   ],
+   "bytes": 1711740
+  },
+  "MT_TROOP": {
+   "glb": "firecaster.glb",
+   "radius": 20.0,
+   "height": 56.0,
+   "clips": {
+    "idle": 70,
+    "walk": 24,
+    "attack": 22,
+    "pain": 8,
+    "death": 30,
+    "xdeath": 40
+   },
+   "muzzle_flash_node": null,
+   "states": {
+    "S_TROO_RUN1": {
+     "clip": "walk",
+     "t0": 0,
+     "loop": true
+    },
+    "S_TROO_RUN2": {
+     "clip": "walk",
+     "t0": 3,
+     "loop": true
+    },
+    "S_TROO_RUN3": {
+     "clip": "walk",
+     "t0": 6,
+     "loop": true
+    },
+    "S_TROO_RUN4": {
+     "clip": "walk",
+     "t0": 9,
+     "loop": true
+    },
+    "S_TROO_RUN5": {
+     "clip": "walk",
+     "t0": 12,
+     "loop": true
+    },
+    "S_TROO_RUN6": {
+     "clip": "walk",
+     "t0": 15,
+     "loop": true
+    },
+    "S_TROO_RUN7": {
+     "clip": "walk",
+     "t0": 18,
+     "loop": true
+    },
+    "S_TROO_RUN8": {
+     "clip": "walk",
+     "t0": 21,
+     "loop": true
+    },
+    "S_TROO_STND": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_TROO_STND2": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_TROO_ATK1": {
+     "clip": "attack",
+     "t0": 0,
+     "loop": false
+    },
+    "S_TROO_ATK2": {
+     "clip": "attack",
+     "t0": 8,
+     "loop": false
+    },
+    "S_TROO_ATK3": {
+     "clip": "attack",
+     "t0": 16,
+     "loop": false
+    },
+    "S_TROO_PAIN": {
+     "clip": "pain",
+     "t0": 0,
+     "loop": false
+    },
+    "S_TROO_PAIN2": {
+     "clip": "pain",
+     "t0": 2,
+     "loop": false
+    },
+    "S_TROO_DIE1": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false
+    },
+    "S_TROO_DIE2": {
+     "clip": "death",
+     "t0": 8,
+     "loop": false
+    },
+    "S_TROO_DIE3": {
+     "clip": "death",
+     "t0": 16,
+     "loop": false
+    },
+    "S_TROO_DIE4": {
+     "clip": "death",
+     "t0": 22,
+     "loop": false
+    },
+    "S_TROO_DIE5": {
+     "clip": "death",
+     "t0": 28,
+     "loop": false
+    },
+    "S_TROO_XDIE1": {
+     "clip": "xdeath",
+     "t0": 0,
+     "loop": false
+    },
+    "S_TROO_XDIE2": {
+     "clip": "xdeath",
+     "t0": 5,
+     "loop": false
+    },
+    "S_TROO_XDIE3": {
+     "clip": "xdeath",
+     "t0": 10,
+     "loop": false
+    },
+    "S_TROO_XDIE4": {
+     "clip": "xdeath",
+     "t0": 15,
+     "loop": false
+    },
+    "S_TROO_XDIE5": {
+     "clip": "xdeath",
+     "t0": 20,
+     "loop": false
+    },
+    "S_TROO_XDIE6": {
+     "clip": "xdeath",
+     "t0": 25,
+     "loop": false
+    },
+    "S_TROO_XDIE7": {
+     "clip": "xdeath",
+     "t0": 30,
+     "loop": false
+    },
+    "S_TROO_XDIE8": {
+     "clip": "xdeath",
+     "t0": 35,
+     "loop": false
+    },
+    "S_TROO_RAISE1": {
+     "clip": "death",
+     "t0": 26,
+     "loop": false,
+     "reverse": true
+    },
+    "S_TROO_RAISE2": {
+     "clip": "death",
+     "t0": 18,
+     "loop": false,
+     "reverse": true
+    },
+    "S_TROO_RAISE3": {
+     "clip": "death",
+     "t0": 12,
+     "loop": false,
+     "reverse": true
+    },
+    "S_TROO_RAISE4": {
+     "clip": "death",
+     "t0": 6,
+     "loop": false,
+     "reverse": true
+    },
+    "S_TROO_RAISE5": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false,
+     "reverse": true
+    }
+   },
+   "ranges": [
+    {
+     "from": "S_TROO_RUN1",
+     "to": "S_TROO_RUN8",
+     "clip": "walk",
+     "loop": true,
+     "tics": 24
+    },
+    {
+     "from": "S_TROO_STND",
+     "to": "S_TROO_STND2",
+     "clip": "idle",
+     "loop": true,
+     "tics": 20
+    },
+    {
+     "from": "S_TROO_ATK1",
+     "to": "S_TROO_ATK3",
+     "clip": "attack",
+     "loop": false,
+     "tics": 22
+    },
+    {
+     "from": "S_TROO_PAIN",
+     "to": "S_TROO_PAIN2",
+     "clip": "pain",
+     "loop": false,
+     "tics": 4
+    },
+    {
+     "from": "S_TROO_DIE1",
+     "to": "S_TROO_DIE5",
+     "clip": "death",
+     "loop": false,
+     "tics": 28
+    },
+    {
+     "from": "S_TROO_XDIE1",
+     "to": "S_TROO_XDIE8",
+     "clip": "xdeath",
+     "loop": false,
+     "tics": 35
+    },
+    {
+     "from": "S_TROO_RAISE1",
+     "to": "S_TROO_RAISE5",
+     "clip": "death",
+     "loop": false,
+     "tics": 34,
+     "reverse": true
+    }
+   ],
+   "bytes": 1084868
+  },
+  "MT_SERGEANT": {
+   "glb": "brute.glb",
+   "radius": 30.0,
+   "height": 56.0,
+   "clips": {
+    "idle": 70,
+    "walk": 16,
+    "attack": 24,
+    "pain": 8,
+    "death": 30
+   },
+   "muzzle_flash_node": null,
+   "states": {
+    "S_SARG_RUN1": {
+     "clip": "walk",
+     "t0": 0,
+     "loop": true
+    },
+    "S_SARG_RUN2": {
+     "clip": "walk",
+     "t0": 2,
+     "loop": true
+    },
+    "S_SARG_RUN3": {
+     "clip": "walk",
+     "t0": 4,
+     "loop": true
+    },
+    "S_SARG_RUN4": {
+     "clip": "walk",
+     "t0": 6,
+     "loop": true
+    },
+    "S_SARG_RUN5": {
+     "clip": "walk",
+     "t0": 8,
+     "loop": true
+    },
+    "S_SARG_RUN6": {
+     "clip": "walk",
+     "t0": 10,
+     "loop": true
+    },
+    "S_SARG_RUN7": {
+     "clip": "walk",
+     "t0": 12,
+     "loop": true
+    },
+    "S_SARG_RUN8": {
+     "clip": "walk",
+     "t0": 14,
+     "loop": true
+    },
+    "S_SARG_STND": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_SARG_STND2": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_SARG_ATK1": {
+     "clip": "attack",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SARG_ATK2": {
+     "clip": "attack",
+     "t0": 8,
+     "loop": false
+    },
+    "S_SARG_ATK3": {
+     "clip": "attack",
+     "t0": 16,
+     "loop": false
+    },
+    "S_SARG_PAIN": {
+     "clip": "pain",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SARG_PAIN2": {
+     "clip": "pain",
+     "t0": 2,
+     "loop": false
+    },
+    "S_SARG_DIE1": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SARG_DIE2": {
+     "clip": "death",
+     "t0": 8,
+     "loop": false
+    },
+    "S_SARG_DIE3": {
+     "clip": "death",
+     "t0": 16,
+     "loop": false
+    },
+    "S_SARG_DIE4": {
+     "clip": "death",
+     "t0": 20,
+     "loop": false
+    },
+    "S_SARG_DIE5": {
+     "clip": "death",
+     "t0": 24,
+     "loop": false
+    },
+    "S_SARG_DIE6": {
+     "clip": "death",
+     "t0": 28,
+     "loop": false
+    },
+    "S_SARG_RAISE1": {
+     "clip": "death",
+     "t0": 25,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE2": {
+     "clip": "death",
+     "t0": 20,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE3": {
+     "clip": "death",
+     "t0": 15,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE4": {
+     "clip": "death",
+     "t0": 10,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE5": {
+     "clip": "death",
+     "t0": 5,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE6": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false,
+     "reverse": true
+    }
+   },
+   "ranges": [
+    {
+     "from": "S_SARG_RUN1",
+     "to": "S_SARG_RUN8",
+     "clip": "walk",
+     "loop": true,
+     "tics": 16
+    },
+    {
+     "from": "S_SARG_STND",
+     "to": "S_SARG_STND2",
+     "clip": "idle",
+     "loop": true,
+     "tics": 20
+    },
+    {
+     "from": "S_SARG_ATK1",
+     "to": "S_SARG_ATK3",
+     "clip": "attack",
+     "loop": false,
+     "tics": 24
+    },
+    {
+     "from": "S_SARG_PAIN",
+     "to": "S_SARG_PAIN2",
+     "clip": "pain",
+     "loop": false,
+     "tics": 4
+    },
+    {
+     "from": "S_SARG_DIE1",
+     "to": "S_SARG_DIE6",
+     "clip": "death",
+     "loop": false,
+     "tics": 28
+    },
+    {
+     "from": "S_SARG_RAISE1",
+     "to": "S_SARG_RAISE6",
+     "clip": "death",
+     "loop": false,
+     "tics": 30,
+     "reverse": true
+    }
+   ],
+   "bytes": 1205876
+  },
+  "MT_SHADOWS": {
+   "glb": "brute.glb",
+   "radius": 30.0,
+   "height": 56.0,
+   "clips": {
+    "idle": 70,
+    "walk": 16,
+    "attack": 24,
+    "pain": 8,
+    "death": 30
+   },
+   "muzzle_flash_node": null,
+   "states": {
+    "S_SARG_RUN1": {
+     "clip": "walk",
+     "t0": 0,
+     "loop": true
+    },
+    "S_SARG_RUN2": {
+     "clip": "walk",
+     "t0": 2,
+     "loop": true
+    },
+    "S_SARG_RUN3": {
+     "clip": "walk",
+     "t0": 4,
+     "loop": true
+    },
+    "S_SARG_RUN4": {
+     "clip": "walk",
+     "t0": 6,
+     "loop": true
+    },
+    "S_SARG_RUN5": {
+     "clip": "walk",
+     "t0": 8,
+     "loop": true
+    },
+    "S_SARG_RUN6": {
+     "clip": "walk",
+     "t0": 10,
+     "loop": true
+    },
+    "S_SARG_RUN7": {
+     "clip": "walk",
+     "t0": 12,
+     "loop": true
+    },
+    "S_SARG_RUN8": {
+     "clip": "walk",
+     "t0": 14,
+     "loop": true
+    },
+    "S_SARG_STND": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_SARG_STND2": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_SARG_ATK1": {
+     "clip": "attack",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SARG_ATK2": {
+     "clip": "attack",
+     "t0": 8,
+     "loop": false
+    },
+    "S_SARG_ATK3": {
+     "clip": "attack",
+     "t0": 16,
+     "loop": false
+    },
+    "S_SARG_PAIN": {
+     "clip": "pain",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SARG_PAIN2": {
+     "clip": "pain",
+     "t0": 2,
+     "loop": false
+    },
+    "S_SARG_DIE1": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SARG_DIE2": {
+     "clip": "death",
+     "t0": 8,
+     "loop": false
+    },
+    "S_SARG_DIE3": {
+     "clip": "death",
+     "t0": 16,
+     "loop": false
+    },
+    "S_SARG_DIE4": {
+     "clip": "death",
+     "t0": 20,
+     "loop": false
+    },
+    "S_SARG_DIE5": {
+     "clip": "death",
+     "t0": 24,
+     "loop": false
+    },
+    "S_SARG_DIE6": {
+     "clip": "death",
+     "t0": 28,
+     "loop": false
+    },
+    "S_SARG_RAISE1": {
+     "clip": "death",
+     "t0": 25,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE2": {
+     "clip": "death",
+     "t0": 20,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE3": {
+     "clip": "death",
+     "t0": 15,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE4": {
+     "clip": "death",
+     "t0": 10,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE5": {
+     "clip": "death",
+     "t0": 5,
+     "loop": false,
+     "reverse": true
+    },
+    "S_SARG_RAISE6": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false,
+     "reverse": true
+    }
+   },
+   "ranges": [
+    {
+     "from": "S_SARG_RUN1",
+     "to": "S_SARG_RUN8",
+     "clip": "walk",
+     "loop": true,
+     "tics": 16
+    },
+    {
+     "from": "S_SARG_STND",
+     "to": "S_SARG_STND2",
+     "clip": "idle",
+     "loop": true,
+     "tics": 20
+    },
+    {
+     "from": "S_SARG_ATK1",
+     "to": "S_SARG_ATK3",
+     "clip": "attack",
+     "loop": false,
+     "tics": 24
+    },
+    {
+     "from": "S_SARG_PAIN",
+     "to": "S_SARG_PAIN2",
+     "clip": "pain",
+     "loop": false,
+     "tics": 4
+    },
+    {
+     "from": "S_SARG_DIE1",
+     "to": "S_SARG_DIE6",
+     "clip": "death",
+     "loop": false,
+     "tics": 28
+    },
+    {
+     "from": "S_SARG_RAISE1",
+     "to": "S_SARG_RAISE6",
+     "clip": "death",
+     "loop": false,
+     "tics": 30,
+     "reverse": true
+    }
+   ],
+   "bytes": 1205876
+  },
+  "MT_TROOPSHOT": {
+   "glb": "fireball.glb",
+   "radius": 6.0,
+   "height": 8.0,
+   "clips": {
+    "idle": 8,
+    "death": 18
+   },
+   "states": {
+    "S_TBALL1": {
+     "clip": "idle",
+     "t0": 0,
+     "loop": true
+    },
+    "S_TBALL2": {
+     "clip": "idle",
+     "t0": 4,
+     "loop": true
+    },
+    "S_TBALLX1": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false
+    },
+    "S_TBALLX2": {
+     "clip": "death",
+     "t0": 6,
+     "loop": false
+    },
+    "S_TBALLX3": {
+     "clip": "death",
+     "t0": 12,
+     "loop": false
+    }
+   },
+   "bytes": 74724
+  },
+  "MT_BARREL": {
+   "glb": "barrel.glb",
+   "radius": 10.0,
+   "height": 42.0,
+   "clips": {
+    "idle": 12,
+    "death": 35
+   },
+   "states": {
+    "S_BAR1": {
+     "clip": "idle",
+     "t0": 0,
+     "loop": true
+    },
+    "S_BAR2": {
+     "clip": "idle",
+     "t0": 6,
+     "loop": true
+    },
+    "S_BEXP": {
+     "clip": "death",
+     "t0": 0,
+     "loop": false
+    },
+    "S_BEXP2": {
+     "clip": "death",
+     "t0": 5,
+     "loop": false
+    },
+    "S_BEXP3": {
+     "clip": "death",
+     "t0": 10,
+     "loop": false
+    },
+    "S_BEXP4": {
+     "clip": "death",
+     "t0": 15,
+     "loop": false
+    },
+    "S_BEXP5": {
+     "clip": "death",
+     "t0": 25,
+     "loop": false
+    }
+   },
+   "bytes": 637308
+  }
+ },
+ "weapons": {
+  "fist": {
+   "glb": "weapons_fp_fist.glb",
+   "clips": {
+    "idle": 70,
+    "fire": 22,
+    "raise": 16,
+    "lower": 16
+   },
+   "states": {
+    "S_PUNCHUP": {
+     "clip": "raise",
+     "t0": null,
+     "loop": false
+    },
+    "S_PUNCHDOWN": {
+     "clip": "lower",
+     "t0": null,
+     "loop": false
+    },
+    "S_PUNCH": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_PUNCH1": {
+     "clip": "fire",
+     "t0": 0,
+     "loop": false
+    },
+    "S_PUNCH2": {
+     "clip": "fire",
+     "t0": 4,
+     "loop": false
+    },
+    "S_PUNCH3": {
+     "clip": "fire",
+     "t0": 8,
+     "loop": false
+    },
+    "S_PUNCH4": {
+     "clip": "fire",
+     "t0": 13,
+     "loop": false
+    },
+    "S_PUNCH5": {
+     "clip": "fire",
+     "t0": 17,
+     "loop": false
+    }
+   },
+   "flash_states": [],
+   "muzzle_flash_node": null,
+   "note": "raise/lower clips only tilt the model; the app still applies the psprite sy offset",
+   "bytes": 635908
+  },
+  "pistol": {
+   "glb": "weapons_fp_pistol.glb",
+   "clips": {
+    "idle": 70,
+    "fire": 19,
+    "raise": 16,
+    "lower": 16
+   },
+   "states": {
+    "S_PISTOLUP": {
+     "clip": "raise",
+     "t0": null,
+     "loop": false
+    },
+    "S_PISTOLDOWN": {
+     "clip": "lower",
+     "t0": null,
+     "loop": false
+    },
+    "S_PISTOL": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_PISTOL1": {
+     "clip": "fire",
+     "t0": 0,
+     "loop": false
+    },
+    "S_PISTOL2": {
+     "clip": "fire",
+     "t0": 4,
+     "loop": false
+    },
+    "S_PISTOL3": {
+     "clip": "fire",
+     "t0": 10,
+     "loop": false
+    },
+    "S_PISTOL4": {
+     "clip": "fire",
+     "t0": 14,
+     "loop": false
+    }
+   },
+   "flash_states": [
+    "S_PISTOLFLASH"
+   ],
+   "muzzle_flash_node": "muzzle_flash",
+   "note": "raise/lower clips only tilt the model; the app still applies the psprite sy offset",
+   "bytes": 541968
+  },
+  "shotgun": {
+   "glb": "weapons_fp_shotgun.glb",
+   "clips": {
+    "idle": 70,
+    "fire": 44,
+    "raise": 16,
+    "lower": 16
+   },
+   "states": {
+    "S_SGUNUP": {
+     "clip": "raise",
+     "t0": null,
+     "loop": false
+    },
+    "S_SGUNDOWN": {
+     "clip": "lower",
+     "t0": null,
+     "loop": false
+    },
+    "S_SGUN": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_SGUN1": {
+     "clip": "fire",
+     "t0": 0,
+     "loop": false
+    },
+    "S_SGUN2": {
+     "clip": "fire",
+     "t0": 3,
+     "loop": false
+    },
+    "S_SGUN3": {
+     "clip": "fire",
+     "t0": 10,
+     "loop": false
+    },
+    "S_SGUN4": {
+     "clip": "fire",
+     "t0": 15,
+     "loop": false
+    },
+    "S_SGUN5": {
+     "clip": "fire",
+     "t0": 20,
+     "loop": false
+    },
+    "S_SGUN6": {
+     "clip": "fire",
+     "t0": 24,
+     "loop": false
+    },
+    "S_SGUN7": {
+     "clip": "fire",
+     "t0": 29,
+     "loop": false
+    },
+    "S_SGUN8": {
+     "clip": "fire",
+     "t0": 34,
+     "loop": false
+    },
+    "S_SGUN9": {
+     "clip": "fire",
+     "t0": 37,
+     "loop": false
+    }
+   },
+   "flash_states": [
+    "S_SGUNFLASH1",
+    "S_SGUNFLASH2"
+   ],
+   "muzzle_flash_node": "muzzle_flash",
+   "note": "raise/lower clips only tilt the model; the app still applies the psprite sy offset",
+   "bytes": 694856
+  },
+  "chaingun": {
+   "glb": "weapons_fp_chaingun.glb",
+   "clips": {
+    "idle": 70,
+    "fire": 8,
+    "raise": 16,
+    "lower": 16
+   },
+   "states": {
+    "S_CHAINUP": {
+     "clip": "raise",
+     "t0": null,
+     "loop": false
+    },
+    "S_CHAINDOWN": {
+     "clip": "lower",
+     "t0": null,
+     "loop": false
+    },
+    "S_CHAIN": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_CHAIN1": {
+     "clip": "fire",
+     "t0": 0,
+     "loop": true
+    },
+    "S_CHAIN2": {
+     "clip": "fire",
+     "t0": 4,
+     "loop": true
+    },
+    "S_CHAIN3": {
+     "clip": "fire",
+     "t0": 8,
+     "loop": true
+    }
+   },
+   "flash_states": [
+    "S_CHAINFLASH1",
+    "S_CHAINFLASH2"
+   ],
+   "muzzle_flash_node": "muzzle_flash",
+   "note": "raise/lower clips only tilt the model; the app still applies the psprite sy offset",
+   "bytes": 727172
+  },
+  "supershotgun": {
+   "glb": "weapons_fp_supershotgun.glb",
+   "clips": {
+    "idle": 70,
+    "fire": 62,
+    "raise": 16,
+    "lower": 16
+   },
+   "states": {
+    "S_DSGUNUP": {
+     "clip": "raise",
+     "t0": null,
+     "loop": false
+    },
+    "S_DSGUNDOWN": {
+     "clip": "lower",
+     "t0": null,
+     "loop": false
+    },
+    "S_DSGUN": {
+     "clip": "idle",
+     "t0": null,
+     "loop": true
+    },
+    "S_DSGUN1": {
+     "clip": "fire",
+     "t0": 0,
+     "loop": false
+    },
+    "S_DSGUN2": {
+     "clip": "fire",
+     "t0": 3,
+     "loop": false
+    },
+    "S_DSGUN3": {
+     "clip": "fire",
+     "t0": 10,
+     "loop": false
+    },
+    "S_DSGUN4": {
+     "clip": "fire",
+     "t0": 17,
+     "loop": false
+    },
+    "S_DSGUN5": {
+     "clip": "fire",
+     "t0": 24,
+     "loop": false
+    },
+    "S_DSGUN6": {
+     "clip": "fire",
+     "t0": 31,
+     "loop": false
+    },
+    "S_DSGUN7": {
+     "clip": "fire",
+     "t0": 38,
+     "loop": false
+    },
+    "S_DSGUN8": {
+     "clip": "fire",
+     "t0": 45,
+     "loop": false
+    },
+    "S_DSGUN9": {
+     "clip": "fire",
+     "t0": 51,
+     "loop": false
+    },
+    "S_DSGUN10": {
+     "clip": "fire",
+     "t0": 57,
+     "loop": false
+    },
+    "S_DSNR1": {
+     "clip": "lower",
+     "t0": null,
+     "loop": false
+    },
+    "S_DSNR2": {
+     "clip": "lower",
+     "loop": false,
+     "t0": null
+    }
+   },
+   "flash_states": [
+    "S_DSGUNFLASH1",
+    "S_DSGUNFLASH2"
+   ],
+   "muzzle_flash_node": "muzzle_flash",
+   "note": "raise/lower clips only tilt the model; the app still applies the psprite sy offset",
+   "bytes": 731864
+  }
+ },
+ "items": {
+  "MT_MISC0": {
+   "glb": "armor_green.glb",
+   "sprite": "ARM1",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC1": {
+   "glb": "armor_blue.glb",
+   "sprite": "ARM2",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC2": {
+   "glb": "healthbonus.glb",
+   "sprite": "BON1",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC3": {
+   "glb": "armorbonus.glb",
+   "sprite": "BON2",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC4": {
+   "glb": "keycard_blue.glb",
+   "sprite": "BKEY",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC5": {
+   "glb": "keycard_red.glb",
+   "sprite": "RKEY",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC6": {
+   "glb": "keycard_yellow.glb",
+   "sprite": "YKEY",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC7": {
+   "glb": "keycard_yellow.glb",
+   "sprite": "YSKU",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC8": {
+   "glb": "keycard_red.glb",
+   "sprite": "RSKU",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC9": {
+   "glb": "keycard_blue.glb",
+   "sprite": "BSKU",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC10": {
+   "glb": "stimpack.glb",
+   "sprite": "STIM",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC11": {
+   "glb": "medikit.glb",
+   "sprite": "MEDI",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC12": {
+   "glb": "soulsphere.glb",
+   "sprite": "SOUL",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_CLIP": {
+   "glb": "clip.glb",
+   "sprite": "CLIP",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC17": {
+   "glb": "ammobox.glb",
+   "sprite": "AMMO",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC18": {
+   "glb": "rocket.glb",
+   "sprite": "ROCK",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC19": {
+   "glb": "rocketbox.glb",
+   "sprite": "BROK",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC20": {
+   "glb": "cell.glb",
+   "sprite": "CELL",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC21": {
+   "glb": "cell.glb",
+   "sprite": "CELP",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC22": {
+   "glb": "shells.glb",
+   "sprite": "SHEL",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC23": {
+   "glb": "ammobox.glb",
+   "sprite": "SBOX",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_CHAINGUN": {
+   "glb": "w_chaingun.glb",
+   "sprite": "MGUN",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC26": {
+   "glb": "w_chainsaw.glb",
+   "sprite": "CSAW",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC27": {
+   "glb": "w_launcher.glb",
+   "sprite": "LAUN",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC28": {
+   "glb": "w_plasma.glb",
+   "sprite": "PLAS",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_SHOTGUN": {
+   "glb": "w_shotgun.glb",
+   "sprite": "SHOT",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_SUPERSHOTGUN": {
+   "glb": "w_supershotgun.glb",
+   "sprite": "SGN2",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC31": {
+   "glb": "column_lamp.glb",
+   "sprite": "COLU",
+   "radius": 16.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC40": {
+   "glb": "dead_tree.glb",
+   "sprite": "TRE1",
+   "radius": 16.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC47": {
+   "glb": "stalagmite.glb",
+   "sprite": "SMIT",
+   "radius": 16.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC48": {
+   "glb": "tech_pillar.glb",
+   "sprite": "ELEC",
+   "radius": 16.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC62": {
+   "glb": "corpse_remains.glb",
+   "sprite": "PLAY",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC68": {
+   "glb": "corpse_remains.glb",
+   "sprite": "PLAY",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC69": {
+   "glb": "corpse_remains.glb",
+   "sprite": "PLAY",
+   "radius": 20.0,
+   "height": 16.0,
+   "static": true
+  },
+  "MT_MISC76": {
+   "glb": "big_tree.glb",
+   "sprite": "TRE2",
+   "radius": 32.0,
+   "height": 16.0,
+   "static": true
+  }
+ }
+}

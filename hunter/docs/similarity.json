@@ -1,0 +1,228 @@
+{
+ "rows": [
+  {
+   "file": "d_items.ts",
+   "grams": 147,
+   "in_c": 0,
+   "in_port": 0,
+   "port_not_c": 0,
+   "comments": 4,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "g_game.ts",
+   "grams": 1620,
+   "in_c": 56,
+   "in_port": 29,
+   "port_not_c": 0,
+   "comments": 71,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "m_random.ts",
+   "grams": 22,
+   "in_c": 0,
+   "in_port": 0,
+   "port_not_c": 0,
+   "comments": 3,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_ceilng.ts",
+   "grams": 292,
+   "in_c": 35,
+   "in_port": 14,
+   "port_not_c": 0,
+   "comments": 9,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_doors.ts",
+   "grams": 667,
+   "in_c": 48,
+   "in_port": 39,
+   "port_not_c": 15,
+   "comments": 22,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_enemy.ts",
+   "grams": 2468,
+   "in_c": 683,
+   "in_port": 190,
+   "port_not_c": 5,
+   "comments": 88,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_floor.ts",
+   "grams": 563,
+   "in_c": 180,
+   "in_port": 91,
+   "port_not_c": 1,
+   "comments": 14,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_inter.ts",
+   "grams": 1447,
+   "in_c": 265,
+   "in_port": 150,
+   "port_not_c": 10,
+   "comments": 48,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_lights.ts",
+   "grams": 391,
+   "in_c": 147,
+   "in_port": 81,
+   "port_not_c": 2,
+   "comments": 11,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_map.ts",
+   "grams": 1749,
+   "in_c": 277,
+   "in_port": 168,
+   "port_not_c": 25,
+   "comments": 107,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_maputl.ts",
+   "grams": 1035,
+   "in_c": 320,
+   "in_port": 220,
+   "port_not_c": 17,
+   "comments": 43,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_mobj.ts",
+   "grams": 1432,
+   "in_c": 414,
+   "in_port": 204,
+   "port_not_c": 6,
+   "comments": 65,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_plats.ts",
+   "grams": 416,
+   "in_c": 74,
+   "in_port": 38,
+   "port_not_c": 0,
+   "comments": 8,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_pspr.ts",
+   "grams": 1050,
+   "in_c": 150,
+   "in_port": 39,
+   "port_not_c": 4,
+   "comments": 51,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_setup.ts",
+   "grams": 1202,
+   "in_c": 66,
+   "in_port": 42,
+   "port_not_c": 0,
+   "comments": 31,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_sight.ts",
+   "grams": 487,
+   "in_c": 172,
+   "in_port": 102,
+   "port_not_c": 3,
+   "comments": 31,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_spec.ts",
+   "grams": 1381,
+   "in_c": 259,
+   "in_port": 79,
+   "port_not_c": 0,
+   "comments": 72,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_switch.ts",
+   "grams": 688,
+   "in_c": 41,
+   "in_port": 4,
+   "port_not_c": 1,
+   "comments": 26,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_telept.ts",
+   "grams": 156,
+   "in_c": 52,
+   "in_port": 31,
+   "port_not_c": 0,
+   "comments": 6,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_tick.ts",
+   "grams": 105,
+   "in_c": 7,
+   "in_port": 6,
+   "port_not_c": 0,
+   "comments": 14,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "p_user.ts",
+   "grams": 534,
+   "in_c": 76,
+   "in_port": 38,
+   "port_not_c": 2,
+   "comments": 23,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "r_data.ts",
+   "grams": 453,
+   "in_c": 39,
+   "in_port": 10,
+   "port_not_c": 0,
+   "comments": 26,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "r_main.ts",
+   "grams": 291,
+   "in_c": 115,
+   "in_port": 87,
+   "port_not_c": 12,
+   "comments": 9,
+   "comments_port_not_c": 0
+  },
+  {
+   "file": "r_sky.ts",
+   "grams": 6,
+   "in_c": 0,
+   "in_port": 0,
+   "port_not_c": 0,
+   "comments": 4,
+   "comments_port_not_c": 0
+  }
+ ],
+ "total": {
+  "g": 18602,
+  "c": 3476,
+  "p": 1662,
+  "p_only": 103,
+  "com": 786,
+  "com_p_only": 0
+ }
+}

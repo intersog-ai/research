@@ -1,0 +1,29 @@
+// End of a run: save the score under a nickname, show the board, make a picture to share.
+import { api, online } from './plan.js';
+const num = v => Math.round(v).toLocaleString('en-US'), Cap = s => s[0].toUpperCase() + s.slice(1);
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+async function pack(o) { const s = JSON.stringify({ v: 1, rounds: o.map(r => ({ ...r, inputs: undefined, b: b64(Uint8Array.from(r.inputs)) })) }), z = new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); return b64(z); }
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
+const time = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+function board(top, me) {
+  const row = (t, c, cls) => el('tr', { className: cls || '' }, ...c.map(v => el(t, { textContent: v }))); if (!top.length) return el('p', { className: 'fine', textContent: 'No scores yet. The first one is number 1.' });
+  return el('table', { className: 'bd' }, el('thead', {}, row('th', ['', 'Player', 'Level', 'Round', 'Score'])), el('tbody', {}, ...top.slice(0, 10).map((r, i) => row('td', [i + 1, r.nick, Cap(r.level), r.rounds, num(r.points)], me === i + 1 ? 'me' : '')))); }
+export async function showBoard(box) { if (!online) return; try { const r = await api('/top'); box.replaceChildren(el('h3', { textContent: 'Top players' }), board(r.top)); box.hidden = false; } catch (e) { console.warn('board', e.message); } }
+export function setupEnd(box, run, report) {
+  box.replaceChildren(); const secs = run.log.reduce((a, r) => a + r.secs, 0), row = el('div', { className: 'row' });
+  if (online && run.id && run.downs) { const n = el('input', { id: 'nick', maxLength: 16, autocomplete: 'nickname', required: true }), msg = el('p', { className: 'fine', role: 'status' }), b = el('button', { textContent: 'Save my score' });
+    try { n.value = localStorage.getItem('hunt.nick') || ''; } catch {}
+    const f = el('form', {}, el('label', { textContent: 'Nickname for the board' }, n), b); f.onkeydown = e => e.stopPropagation();
+    f.onsubmit = async e => { e.preventDefault(); b.disabled = true; msg.textContent = 'Saving'; try { const r = await api('/score', { run: run.id, nick: n.value, rounds: run.log.map(({ hunterKills, secs }) => ({ hunterKills, secs })), proof: await pack(run.proof) }, 20000); try { localStorage.setItem('hunt.nick', r.nick); } catch {} tb.hidden = true; showBoard(document.getElementById('hb')); f.replaceWith(el('p', { textContent: `${r.nick}, you are number ${r.place} with ${num(r.points)} points.` }), board(r.top, r.place)); msg.remove(); } catch (x) { msg.textContent = x.shown ? x.message : 'The board did not answer. Try again in a moment.'; b.disabled = false; } };
+    box.append(f, msg); }
+  const tb = el('div', { hidden: true }); box.append(tb); showBoard(tb);
+  const cv = el('canvas', { width: 1200, height: 630 }), s = el('button', { className: 'alt', textContent: 'Make a picture to share' });
+  s.onclick = async () => { await card(cv, run, secs, report); s.replaceWith(cv); const file = await new Promise(r => cv.toBlob(r, 'image/png')); if (window.HUNT_LOCAL) { row.append(el('p', { className: 'fine', textContent: 'Test copy: right click the picture to save it.' })); return; } const a = el('a', { textContent: 'Save the picture', href: URL.createObjectURL(file), download: 'can-you-beat-ai.png' }); a.style.color = 'inherit'; row.append(a);
+    const f = new File([file], 'can-you-beat-ai.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) row.append(el('button', { className: 'alt', textContent: 'Share', onclick: () => navigator.share({ files: [f], text: `I scored ${num(run.points)} on ${Cap(run.diff)}. Can you beat AI?`, url: location.origin + '/hunter/?utm_source=share&utm_medium=social&utm_campaign=beat_claude' }).catch(() => {}) })); };
+  row.append(s); box.append(row);
+}
+async function card(cv, run, secs, report) { const x = cv.getContext('2d'), im = new Image(); await new Promise(r => { im.onload = im.onerror = r; im.src = 'assets/home.webp'; }); try { await document.fonts.load('800 80px "Barlow Condensed"'); } catch {}
+  x.fillStyle = '#0d1013'; x.fillRect(0, 0, 1200, 630); if (im.width) { const h = 1200 * im.height / im.width; x.drawImage(im, 0, (630 - h) / 2, 1200, h); } const g = x.createLinearGradient(0, 0, 1200, 0); g.addColorStop(0, '#0d1013f7'); g.addColorStop(.5, '#0d1013cc'); g.addColorStop(.85, '#0d101300'); x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
+  const D = '"Barlow Condensed","Arial Narrow",Impact,sans-serif', B = 'Barlow,"Segoe UI",sans-serif'; x.fillStyle = '#ece5d6'; x.textBaseline = 'alphabetic'; x.font = '800 74px ' + D; x.fillText('Can you beat AI?', 60, 110); x.font = '800 190px ' + D; x.fillStyle = '#ff5a2c'; const n = num(run.points); x.fillText(n, 56, 300); const w = x.measureText(n).width; x.fillStyle = '#ece5d6'; x.font = '600 34px ' + B; x.fillText('points on ' + Cap(run.diff), 80 + w, 250); x.font = '400 28px ' + B; x.fillStyle = '#c9c0ae'; x.fillText(`round ${run.round}, ${run.downs} ${run.downs === 1 ? 'down' : 'downs'}, ${time(secs)}`, 80 + w, 292);
+  if (report) { x.font = '700 24px ' + B; x.fillStyle = '#ff5a2c'; x.fillText('What Claude wrote about me', 60, 366); x.font = '400 27px ' + B; x.fillStyle = '#ece5d6'; let l = '', y = 404, c = 0; const ws = report.split(/\s+/); for (let i = 0; i < ws.length; i++) { const t = l ? l + ' ' + ws[i] : ws[i]; if (x.measureText(t).width > 640) { if (++c === 4) { l = l.replace(/\W*$/, '') + '…'; break; } x.fillText(l, 60, y); y += 37; l = ws[i]; } else l = t; } x.fillText(l, 60, y); }
+  x.font = '400 19px ' + B; x.fillStyle = '#a49c8b'; x.fillText('An Intersog game. Not affiliated with or endorsed by Anthropic.', 60, 596); }

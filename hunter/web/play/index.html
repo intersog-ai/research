@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hunter playtest</title>
+<meta name="claude:search" content="A playable top-down shooter test on a desktop browser. The player survives two minutes against 1993 style monsters and one fast hunter, plays six short rounds, rates each one, and learns at the end whether Claude or a simple rule planned the hunter in each round.">
+<style>
+/* night yard: near-black green, bone lines, hunter red, player yellow */
+:root{color-scheme:dark;--bg:#0c1210;--ink:#ece7d8;--dim:#a3ab9f;--red:#ff4b33;--yel:#ffd23f;--line:#2b3833}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow",system-ui,sans-serif;overflow-x:clip}
+h1,h2,b.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:600 17px "Barlow",system-ui,sans-serif;min-height:44px;padding:8px 18px;border:0;border-radius:4px;background:var(--yel);color:#17150a;cursor:pointer}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+</head><body>
+<style>
+#top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;padding:14px 20px 10px}#top h1{font-size:34px}#top p{margin:0;color:var(--dim);flex:1 1 300px}
+#rounds{display:flex;gap:6px}#rounds i{width:34px;height:8px;background:var(--line);border-radius:2px}#rounds i.d{background:var(--ink)}#rounds i.now{background:var(--yel)}
+#stage{position:relative;height:min(74vh,820px);min-height:420px;border-block:1px solid var(--line)}
+canvas{width:100%;height:100%;display:block;cursor:crosshair}
+#hud{position:absolute;left:20px;bottom:14px;display:flex;gap:26px;pointer-events:none}#hud[hidden]{display:none}#hud div{font-size:14px;color:var(--dim)}#hud b{display:block;font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink)}
+#panel{position:absolute;inset:0;display:grid;place-content:center;padding:20px;background:#0c1210e0}#panel>div{max-width:560px}#panel h2{font-size:42px;margin-bottom:8px}#panel p{margin:0 0 14px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 18px}.keys dt{font-weight:600;color:var(--yel)}.keys dd{margin:0}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.rate button{padding:8px 4px}
+.bars{display:grid;gap:8px;margin:0 0 16px}.bars div{display:grid;grid-template-columns:7em 1fr;gap:10px;align-items:center}.bars span{display:block;min-width:min(100%,235px);background:var(--line);height:26px;line-height:26px;padding-left:8px;white-space:nowrap;font-size:14px}.bars .L span{background:#8f2a1d}
+label{color:var(--dim)}select{font:16px "Barlow",system-ui,sans-serif;min-height:44px;background:#17211d;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;margin:0 14px 0 6px}
+</style>
+<div id="top"><h1>Hunter playtest</h1><p id="msg">Set 2: six rounds, two minutes each at most. Rate every round; who planned each hunt is revealed at the end.</p><div id="rounds" aria-hidden="true"></div></div>
+<div id="stage"><canvas id="v" tabindex="0" aria-label="Game view from above"></canvas>
+<div id="hud" hidden><div><b id="hp">100</b>health</div><div><b id="ar">100</b>armor</div><div><b id="am">50</b><span id="wn">shotgun</span></div><div><b id="ki">0</b>kills</div><div><b id="ti">2:00</b>left</div></div>
+<div id="panel"><div id="box"><h2>Survive two minutes</h2>
+<p>The hunter has now studied your first six rounds. In three rounds Claude planned his hunt, in three a simple rule did. When you get away from him, he tries to cut you off.</p>
+<dl class="keys"><dt>W A S D</dt><dd>move</dd><dt>Mouse</dt><dd>aim, hold the left button to fire</dd><dt>E or Space</dt><dd>open a door</dd><dt>2, 3, 4</dt><dd>pistol, shotgun, chaingun</dd><dt>Wheel</dt><dd>zoom</dd></dl>
+<label for="lv">Hunter</label><select id="lv"><option value="20,16">Calm</option><option value="12,8" selected>Sharp</option><option value="6,4">Brutal</option></select>
+<button id="go">Start round 1</button></div></div></div>
+<style>footer{padding:14px 20px 28px;color:var(--dim);font-size:14px;max-width:75ch}</style>
+<footer><p id="save"></p>An Intersog test build. Game code under the GNU GPL v2, from the 1997 source release; game data from Freedoom 0.13.0. Not affiliated with or endorsed by the rights holders of the original game.</footer>
+<script src="wad.js"></script><script src="core.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),cv=$('v'),cx=cv.getContext('2d'),keys=new Set(),F=65536,N=6;
+let wad=null,game=null,core=null,G=null,on=false,zoom=.75,mx=0,my=0,fire=false,acc=0,last=0,flash=0,php=100,sounded=0;
+const CLAUDE={"report": "You start low at the south, rush north through the middle by 6 seconds, then swing east to about (450,520). Later you duck west to (-300,480), then run far north to (150,1000). When hurt you hide west at (-300,150). You mostly strafe right and push forward. I'll be waiting ahead of each move.", "rules": [{"near": [150, -400], "wait": [250, 330]}, {"near": [250, -300], "wait": [250, 380]}, {"near": [240, 300], "wait": [440, 540]}, {"near": [450, 520], "wait": [-250, 480]}, {"near": [-300, 480], "wait": [130, 800]}, {"near": [150, 700], "wait": [300, 980]}, {"near": [500, 900], "wait": [700, 1000]}, {"near": [-300, 100], "wait": [-300, 150]}, {"near": [550, 400], "wait": [350, 480]}, {"near": [100, 0], "wait": [250, 420]}], "dist": 250, "side": "right", "retreat_hp": 20, "weapon": "shotgun"};
+const SET1=[[[2,96,-584,100],[4,153,-423,82],[6,128,-320,76],[8,240,-368,76],[10,257,-281,34],[12,215,-280,8]],[[2,98,-455,100],[4,140,-399,100],[6,299,-301,100],[8,97,-344,96],[10,208,-437,96],[12,308,-304,88],[14,192,-215,88],[16,216,-112,78],[18,283,50,78],[20,205,263,78],[22,218,152,84],[24,247,311,82],[26,460,526,82],[28,592,368,76],[30,353,443,74],[32,334,478,74],[34,-68,461,66],[36,-391,439,66],[38,-420,49,76],[40,-310,160,86],[42,-256,48,86],[44,-248,101,86],[46,-414,145,86],[48,-256,48,86],[50,-254,64,86],[52,-383,160,86],[54,-322,160,86],[56,-268,87,86],[58,-282,137,34],[60,-415,142,34],[62,-355,160,34],[64,-256,134,34],[66,-261,130,34],[68,-296,160,34]],[[2,123,-369,100],[4,234,-84,100],[6,248,419,100],[8,618,480,100],[10,620,480,100],[12,391,466,98],[14,-318,529,98],[16,-305,434,98],[18,-175,576,98],[20,89,675,98],[22,144,912,98],[24,148,1026,98],[26,301,917,94],[28,477,951,79],[30,718,801,31],[32,483,871,5]],[[2,213,-356,100],[4,302,-301,96],[6,250,321,100],[8,423,576,100],[10,27,421,92],[12,30,528,80],[14,-220,527,74],[16,-175,576,74],[18,124,625,74],[20,-48,1165,74],[22,-733,991,66],[24,-582,932,62],[26,255,927,58],[28,868,1117,50],[30,393,1136,46]],[[2,184,-218,100],[4,263,85,92],[6,237,413,92],[8,322,453,92],[10,-199,339,92],[12,-383,350,100],[14,-5,506,66],[16,161,485,17],[18,360,527,17],[20,361,477,17],[22,91,960,17],[24,590,1117,9]],[[2,238,-313,100],[4,234,293,100],[6,432,560,92],[8,603,255,66],[10,579,469,21]]];
+const sess=Date.now().toString(36);let db=null,lv='12,8';
+const log=[];                                   // finished rounds, in order
+let arms=[0,0,0,1,1,1];for(let i=5;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arms[i],arms[j]]=[arms[j],arms[i]]}
+                                                // 0 the simple rule, 1 Claude: both studied the same six rounds of set 1
+if(window.claude)claude.use('db').then(d=>{db=d;$('save').textContent=d?'Your rounds are saved with this page, so Claude can read them.':'Rounds are not saved in this view. Copy the results at the end.'});
+const dots=()=>{$('rounds').innerHTML=arms.map((_,i)=>`<i class="${i<log.length?'d':i===log.length?'now':''}"></i>`).join('')};dots();
+async function load(){if(wad)return;const b=atob(window.WAD_GZ_B64),z=new Uint8Array(b.length);for(let i=0;i<b.length;i++)z[i]=b.charCodeAt(i);wad=new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
+let au=null;const snd=(f,d,v,t='square')=>{if(!au)return;const o=au.createOscillator(),g=au.createGain();o.type=t;o.frequency.setValueAtTime(f,au.currentTime);o.frequency.exponentialRampToValueAtTime(f/3,au.currentTime+d);g.gain.setValueAtTime(v,au.currentTime);g.gain.exponentialRampToValueAtTime(.001,au.currentTime+d);o.connect(g).connect(au.destination);o.start();o.stop(au.currentTime+d)};
+async function start(){
+  try{au=au||new AudioContext()}catch{}
+  const i=log.length;if($('lv'))lv=$('lv').value;$('box').innerHTML='<h2>Loading the map</h2>';await load();
+  const [react,aim]=lv.split(',').map(Number);core=window.makeCore();
+  const plan=arms[i]?{rules:CLAUDE.rules,dist:CLAUDE.dist,side:CLAUDE.side,retreat_hp:CLAUDE.retreat_hp,weapon:CLAUDE.weapon}:{rules:core.learnRules(SET1)};
+  game=core.create(wad,{map:12,skill:1,seed:1+Math.floor(Math.random()*1e6),react,aim,respawns:8,ambush:null,plan,maxTics:4200});G=game.G;
+  $('panel').hidden=true;$('panel').style.display='none';$('hud').hidden=false;on=true;acc=0;last=0;php=100;keys.clear();fire=false;cv.focus();
+}
+function cmd(){
+  const mo=G.players[0].mo;if(!mo)return[0,0,0,0];
+  const r=cv.getBoundingClientRect(),want=Math.atan2(r.height/2-my,mx-r.width/2);
+  let e=want-(mo.angle>>>0)/4294967296*2*Math.PI;e=Math.atan2(Math.sin(e),Math.cos(e));
+  const t=Math.max(-30,Math.min(30,Math.round(e/(2*Math.PI)*256))),a=(mo.angle>>>0)/4294967296*2*Math.PI+t/256*2*Math.PI;
+  let x=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0),y=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0);
+  const l=Math.hypot(x,y)||1;x=x/l*50;y=y/l*50;
+  const f=Math.round(x*Math.cos(a)+y*Math.sin(a)),s=Math.max(-40,Math.min(40,Math.round(x*Math.sin(a)-y*Math.cos(a))));
+  let b=fire?1:0;if((keys.has('KeyE')||keys.has('Space'))&&game.n%6<3)b|=2;for(let w=1;w<=7;w++)if(keys.has('Digit'+w))b|=4|((w-1)<<3);
+  return[f,s,t,b];
+}
+function tick(){
+  const p=G.players[0],am=p.ammo[0]*1000+p.ammo[1],over=game.step(cmd());
+  if(p.ammo[0]*1000+p.ammo[1]<am)snd(170,.12,.06,'sawtooth');
+  if(p.health<php){flash=1;snd(90,.2,.1)}php=p.health;
+  if(over){on=false;end(over)}
+}
+function end(over){
+  const r={...game.result(),arm:arms[log.length],round:log.length+1,level:lv,sess,set:2,at:new Date().toISOString()};log.push(r);dots();
+  $('panel').hidden=false;$('panel').style.display='';
+  $('box').innerHTML=`<h2>${over==='dead'?'Down after '+Math.round(r.secs)+' seconds':over==='exit'?'You found the exit':'You survived'}</h2><p>${r.kills} monsters killed, hunter killed ${r.hunterDeaths} times. The hunter did ${r.hunterDmg} of the ${r.taken} damage you took.</p><p><b>How hard was the hunter this round?</b></p><div class="rate">${['Easy','Mild','Fair','Hard','Cruel'].map((t,i)=>`<button data-r="${i+1}">${t}</button>`).join('')}</div>`;
+  for(const b of $('box').querySelectorAll('[data-r]'))b.onclick=()=>{r.rating=+b.dataset.r;save(r);log.length<N?next():reveal()};
+}
+async function save(r){if(!db)return;try{await db.doc('games/'+sess+'-'+r.round).set(JSON.parse(JSON.stringify({...r,track:JSON.stringify(r.track)})))}catch{$('save').textContent='This round could not be saved. Copy the results at the end.'}}
+function next(){$('box').innerHTML=`<h2>Round ${log.length+1} of ${N}</h2><p>Same hunter, same aim. Only the plan may change.</p><button id="go">Start round ${log.length+1}</button>`;$('go').onclick=start;$('go').focus()}
+function reveal(){
+  const t=log,avg=(a,k)=>{const x=t.filter(r=>r.arm===a);return x.reduce((s,r)=>s+r[k],0)/x.length};
+  $('box').innerHTML=`<h2>Who planned the hunt</h2><div class="bars">${log.map(r=>`<div class="${r.arm?'L':''}"><b>Round ${r.round}</b><span style="width:${Math.max(38,r.secs/1.2)}%">${Math.round(r.secs)} s, rated ${r.rating}${r.arm?', Claude':', simple rule'}</span></div>`).join('')}</div><p>You lasted ${avg(1,'secs').toFixed(0)} s on average against Claude's plan (rated ${avg(1,'rating').toFixed(1)}) and ${avg(0,'secs').toFixed(0)} s against the simple rule (rated ${avg(0,'rating').toFixed(1)}). Three rounds each are a first impression, not proof.</p><p><b>What Claude wrote about you:</b> ${CLAUDE.report}</p><button id="cp">Copy the results</button>`;
+  $('cp').onclick=()=>navigator.clipboard.writeText(JSON.stringify(log)).then(()=>$('cp').textContent='Copied',()=>$('cp').textContent='Copy was blocked here');
+}
+function draw(){
+  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+  cx.setTransform(d,0,0,d,0,0);const W=r.width,H=r.height;cx.fillStyle='#0c1210';cx.fillRect(0,0,W,H);
+  const p=G&&G.players[0],mo=p&&p.mo;if(!mo||G.gamestate!==0)return;
+  const X=x=>W/2+(x-mo.x)/F*zoom,Y=y=>H/2-(y-mo.y)/F*zoom;
+  const g=cx.createRadialGradient(W/2,H/2,20,W/2,H/2,Math.max(W,H)*.6);g.addColorStop(0,'#1b2823');g.addColorStop(1,'#0c1210');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  for(let i=0;i<G.numlines;i++){const l=G.lines[i],x1=X(l.v1.x),y1=Y(l.v1.y),x2=X(l.v2.x),y2=Y(l.v2.y);if(Math.max(x1,x2)<0||Math.min(x1,x2)>W||Math.max(y1,y2)<0||Math.min(y1,y2)>H)continue;
+    const solid=!l.backsector;if(!solid&&!l.special&&l.frontsector.floorheight===l.backsector.floorheight)continue;
+    cx.strokeStyle=solid?'#d9d3c1':l.special?'#5fb7a5':'#3f5049';cx.lineWidth=solid?2.5:1.2;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke()}
+  let hunterSeen=false;
+  for(let t=G.thinkercap.next;t!==G.thinkercap;t=t.next){if(t.function===-1||t.x===undefined||!t.info)continue;
+    const x=X(t.x),y=Y(t.y);if(x<-40||y<-40||x>W+40||y>H+40)continue;
+    const me=t===mo,mon=!!(t.flags&0x400000),mis=!!(t.flags&0x10000),item=!!(t.flags&1),dead=t.health<=0,R=Math.max(3,t.radius/F*zoom),an=(t.angle>>>0)/4294967296*2*Math.PI;
+    if(!me&&!item&&!game.sight(t))continue;
+    if(item){cx.fillStyle='#5fb7a5';cx.fillRect(x-3,y-3,6,6);continue}
+    if(mis){cx.fillStyle='#ff9d5c';cx.beginPath();cx.arc(x,y,4,0,7);cx.fill();continue}
+    if(t.player||mon){
+      if(dead){cx.fillStyle='#3a2a25';cx.beginPath();cx.ellipse(x,y,R*1.1,R*.7,an,0,7);cx.fill();continue}
+      const hunter=!!t.player&&!me;if(hunter)hunterSeen=true;
+      cx.save();cx.translate(x,y);cx.rotate(-an);cx.fillStyle=me?'#ffd23f':hunter?'#ff4b33':'#b98a63';
+      cx.beginPath();if(hunter){cx.moveTo(R*1.7,0);cx.lineTo(-R,R*1.2);cx.lineTo(-R*.4,0);cx.lineTo(-R,-R*1.2);cx.closePath()}else cx.ellipse(0,0,R*.85,R*1.05,0,0,7);cx.fill();
+      cx.fillStyle='#0c1210';cx.fillRect(R*.3,-2,R*1.1,4);if(me||!hunter){cx.fillStyle=me?'#fff3c0':'#e0b58a';cx.beginPath();cx.arc(0,0,R*.42,0,7);cx.fill()}cx.restore();
+      if(hunter){cx.strokeStyle='#ff4b3388';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,R*2.3,0,7);cx.stroke()}
+    }else if(t.radius/F>=16&&(t.flags&2)){cx.strokeStyle='#54635b';cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,R,0,7);cx.stroke()}
+  }
+  if(hunterSeen&&game.n-sounded>140){snd(520,.35,.07);}if(hunterSeen)sounded=game.n;
+  if(p.refire||p.extralight){const a=(mo.angle>>>0)/4294967296*2*Math.PI;cx.strokeStyle='#ffd23f66';cx.lineWidth=2;cx.beginPath();cx.moveTo(W/2+Math.cos(a)*18,H/2-Math.sin(a)*18);cx.lineTo(W/2+Math.cos(a)*90,H/2-Math.sin(a)*90);cx.stroke()}
+  if(flash>0){cx.fillStyle=`rgba(255,75,51,${flash*.28})`;cx.fillRect(0,0,W,H);flash-=.06}
+  const w=p.readyweapon,left=Math.max(0,4200-game.n)/35;$('hp').textContent=Math.max(0,p.health);$('ar').textContent=p.armorpoints;$('am').textContent=p.ammo[[0,0,1,0,3,2,2,0,1][w]]??'';$('wn').textContent=['fist','pistol','shotgun','chaingun','rockets','plasma','BFG','saw','super shotgun'][w];$('ki').textContent=p.killcount;$('ti').textContent=Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0');
+}
+function frame(ts){if(on){if(!last)last=ts;acc=Math.min(acc+(ts-last)*.035,6);last=ts;while(acc>=1&&on){tick();acc--}}draw();requestAnimationFrame(frame)}
+addEventListener('keydown',e=>{if(!on)return;keys.add(e.code);if(/Arrow|Space/.test(e.code))e.preventDefault()});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{keys.clear();fire=false});
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});cv.addEventListener('mousedown',e=>{if(e.button===0)fire=true});addEventListener('mouseup',()=>fire=false);
+cv.addEventListener('wheel',e=>{if(!on)return;zoom=Math.max(.3,Math.min(1.6,zoom*(e.deltaY<0?1.12:1/1.12)));e.preventDefault()},{passive:false});
+$('go').onclick=start;requestAnimationFrame(frame);
+window.__t={get on(){return on},get log(){return log},get g(){return game}};
+}
+</script>
+</body></html>
