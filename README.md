@@ -4,7 +4,7 @@ Open research from Intersog: data, sources and methods behind our posts and vide
 ## Contents
 
 - [same-frame/](same-frame/): research run R1, Same Frame. A 1989 city simulator rewritten from C to TypeScript by AI agents and compared with the original on every field of every frame. Code, reference runs and the report. Play it in a browser: https://intersog-ai.github.io/research/same-frame/web/
-- [hunter/](hunter/): research run R2, Hunter. A 1993 game core rewritten from C to TypeScript by AI agents, checked against the original, and turned into a browser game where Claude directs the opponent. Code, reference runs and method. Play it: https://canyoubeatai.app/hunter/
+- [hunter/](hunter/): research run R2, Hunter. An unofficial remake of the original Doom: the 1993 game core rewritten from C to TypeScript by AI agents, checked against the original, and turned into a browser game where Claude directs the opponent. Code, reference runs and method. Play it: https://canyoubeatai.app/hunter/
 
 ## License
 

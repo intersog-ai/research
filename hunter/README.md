@@ -1,4 +1,4 @@
-# Hunter: a 1993 game core rewritten by AI agents, and a game against an AI built on it
+# Hunter: an unofficial remake of the original Doom, with an AI as the opponent
 
 Research run R2. Play it in a browser: https://canyoubeatai.app/hunter/
 
@@ -6,7 +6,7 @@ One hunter comes for you. Claude gives him new orders every few seconds and plan
 
 There are two parts:
 
-1. **The rewrite.** Five AI agents rewrote the game core of the 1997 source release of a classic 1993 first-person game, from C to TypeScript, function by function. A headless build of the unchanged C is the reference. 44 recorded runs, 121,800 steps, are compared field by field after every step. 43 of 44 runs are identical against the original with cleared memory. In the 44th, one pointer to a freed object differs, and the game never reads it. Details: [docs/EQUIVALENCE.md](docs/EQUIVALENCE.md), [docs/FINDINGS.md](docs/FINDINGS.md).
+1. **The rewrite.** Five AI agents rewrote the game core of Doom (1993), from the source code id Software released, from C to TypeScript, function by function. A headless build of the unchanged C is the reference. 44 recorded runs, 121,800 steps, are compared field by field after every step. 43 of 44 runs are identical against the original with cleared memory. In the 44th, one pointer to a freed object differs, and the game never reads it. Details: [docs/EQUIVALENCE.md](docs/EQUIVALENCE.md), [docs/FINDINGS.md](docs/FINDINGS.md).
 2. **The game.** On top of that core: new movement, aiming and collision ([docs/CHANGES.md](docs/CHANGES.md)), a hunter, and a 3D view. All changes sit behind switches, so the original behavior is still there.
 
 ## What we know about the AI, and what we do not
@@ -39,4 +39,4 @@ cd ../ts && npm ci && HASHES=hashes-zeroed sh compare-all.sh
 ```
 
 ## License
-Code: GNU General Public License, version 2 ([LICENSE](LICENSE)). Notices and the licenses of the art and sound: [NOTICE.md](NOTICE.md). Research by Intersog. Provided as is.
+Code: GNU General Public License, version 2 ([LICENSE](LICENSE)). Notices and the licenses of the art and sound: [NOTICE.md](NOTICE.md). Research by Intersog. Provided as is. DOOM is a trademark of its owner; this is not an official product.
