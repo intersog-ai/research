@@ -9,3 +9,6 @@
 **Library.** The build bundles three.js, MIT license.
 
 DOOM is a trademark of its owner. Claude is a trademark of Anthropic. This project is not affiliated with or endorsed by id Software, ZeniMax, Bethesda or Anthropic.
+
+## Sound added on Dec 23, 2026
+`web/g3d/assets/fx.bin` (guns, voices) and `beat_calm.mp3`, `beat_full.mp3` (background beat) were made for this game by Intersog. The voices are synthetic, generated with ElevenLabs.

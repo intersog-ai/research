@@ -20,7 +20,7 @@ if HAVE:
             if f==3: idx[n]=[len(s),r,len(x)];s+=x
     json.dump(idx,open('assets/sounds.json','w'));open('assets/sounds.bin','wb').write(gzip.compress(s,9,mtime=0));print(len(idx),'sounds')
 
-A='assets/';fs=['level.bin','sounds.bin','sounds.json','models/manifest.json']+['models/'+f for f in sorted(os.listdir(A+'models')) if f.endswith('.glb')]+['webp/'+f for f in sorted(os.listdir(A+'webp'))]
+A='assets/';fs=['level.bin','sounds.bin','sounds.json','fx.bin','fx.json','beat_calm.mp3','beat_full.mp3','models/manifest.json']+['models/'+f for f in sorted(os.listdir(A+'models')) if f.endswith('.glb')]+['webp/'+f for f in sorted(os.listdir(A+'webp'))]
 ix={};o=0;parts=[]
 for f in fs: b=open(A+f,'rb').read();ix[f]=[o,len(b)];o+=len(b);parts.append(b)
 j=json.dumps(ix,separators=(',',':')).encode();j+=b' '*(-len(j)%4);d=struct.pack('<I',len(j))+j+b''.join(parts)

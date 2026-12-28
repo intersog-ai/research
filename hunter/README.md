@@ -31,6 +31,8 @@ cd ts && npm ci && cd ../web/g3d && sh build.sh
 ```
 Then serve `web/g3d/dist/` with any static web server.
 
+This folder has the first building. The live game has 28: the data for the others (`m02.bin` to `m32.bin`, made from Freedoom's maps with `web/g3d/levels.py` and `web/g3d/lvpack.py`) is served from https://canyoubeatai.app/hunter/ and is not stored here.
+
 ## Repeat the comparison with the original
 Put Freedoom's `freedoom2.wad` (https://freedoom.github.io) at `oracle/wad/doom2.wad`, then:
 ```

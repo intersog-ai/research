@@ -6,7 +6,7 @@ import { P_CheckSight } from '../ts/src/core/p_sight';
 import { R_PointInSubsector, R_PointToAngle2 } from '../ts/src/core/r_main';
 import { P_BlockLinesIterator } from '../ts/src/core/p_maputl';
 import { PIT_CheckLine, P_TeleportMove } from '../ts/src/core/p_map';
-import { P_MobjThinker } from '../ts/src/core/p_mobj';
+import { P_MobjThinker, P_SetMobjState } from '../ts/src/core/p_mobj';
 import { QuitSignal } from '../ts/src/core/stubs';
 
 const HOOK: { goal: any; hold: any } = { goal: null, hold: null };
@@ -30,6 +30,7 @@ export const C: any = {
   tic() { G_Ticker(); },
   lineCheck,
   teleport: (m: any, x: number, y: number) => P_TeleportMove(m, x, y),
+  wake: (m: any) => P_SetMobjState(m, m.info.seestate),
   sight: (a: any, b: any) => P_CheckSight(a, b),
   subsector: (x: number, y: number) => R_PointInSubsector(x, y),
   angleTo: (x1: number, y1: number, x2: number, y2: number) => R_PointToAngle2(x1, y1, x2, y2),

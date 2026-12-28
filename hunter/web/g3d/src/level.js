@@ -3,10 +3,11 @@ import * as THREE from 'three';
 const F = 65536;
 export function makeMaterials(tex, base) {
   const loader = new THREE.TextureLoader(), cache = new Map(), missing = new Set();
-  const load = (f, srgb) => { const t = loader.load(base(f)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
-  return { missing, get(key) {
+  let pending = 0, waiters = []; const done = () => { if (--pending <= 0) { for (const w of waiters) w(); waiters = []; } };
+  const load = (f, srgb) => { pending++; const t = loader.load(base(f), done, undefined, done); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+  return { missing, get pending() { return pending; }, ready(ms) { return pending > 0 ? Promise.race([new Promise(r => waiters.push(r)), new Promise(r => setTimeout(r, ms))]) : Promise.resolve(); }, keep(set) { for (const [k, m] of cache) { const q = k.startsWith('m:') ? 't:' + k.slice(2) : k; if (!set.has(q)) { for (const f of ['map', 'normalMap', 'emissiveMap']) if (m[f]) m[f].dispose(); m.dispose(); cache.delete(k); } } }, get(key) {
     let m = cache.get(key); if (m) return m;
-    const masked = key.startsWith('m:'), k = masked ? 't:' + key.slice(2) : key, d = tex[k];
+    const masked = key.startsWith('m:'), k = (masked ? 't:' + key.slice(2) : key).replace(/^t:SKY\d/, 't:SKY1'), d = tex[k];
     m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .82, metalness: .06 });
     if (d) { m.map = load(d.a, true); if (d.n) { m.normalMap = load(d.n); m.normalScale.set(.9, .9); } if (d.e) { m.emissiveMap = load(d.e, true); m.emissive = new THREE.Color(1, 1, 1); m.emissiveIntensity = .8; } m.userData = { w: d.w, h: d.h }; }
     else { missing.add(k); m.color.set('#6b6459'); m.userData = { w: 64, h: 64 }; }

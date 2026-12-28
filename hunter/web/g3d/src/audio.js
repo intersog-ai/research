@@ -1,0 +1,49 @@
+// Sound: designed guns, combat voices, Claude's voice and a two-layer beat. What is missing falls back to the free Freedoom effects.
+import { ls, dist, pick } from './audioutil.js';
+const F = 65536, LOOP = 27.4285625;
+const LINES = { hide: 'Nowhere to hide', stand: 'Stand still, and they will find you', prey: 'Standing still makes you easy prey', turn: 'Waiting for you to turn your back' };
+export function makeAudio({ $, caption, core, game, yaw, sounds, fx, beats }) {
+  let au, master, fxg, voice, music, calm, full, started = false, vol = +(ls('vol') || .6), mvol = ls('mvol') === null ? .5 : +ls('mvol');
+  const bufs = new Map(), live = []; let n = 0, now = 0, S = null;
+  function ctx() { if (au) { if (S) au.resume(); return true; } try { au = new AudioContext(); } catch { return false; }
+    master = au.createGain(); master.gain.value = vol; const lim = au.createDynamicsCompressor(); lim.threshold.value = -12; lim.ratio.value = 8; lim.attack.value = .002; lim.release.value = .12; master.connect(lim).connect(au.destination);
+    fxg = au.createGain(); fxg.connect(master); voice = au.createGain(); voice.gain.value = 1; voice.connect(master); music = au.createGain(); music.gain.value = 0; music.connect(master); return true; }
+  // the two beats run together from the same instant; only their loudness changes
+  async function startMusic() { const b = beats(); if (started || !au || !b) return; started = true; try { const [c, f] = await Promise.all(b.map(x => au.decodeAudioData(x.slice().buffer))); const mk = (buf, g) => { const s = au.createBufferSource(), a = au.createGain(); s.buffer = buf; s.loop = true; s.loopStart = .3; s.loopEnd = .3 + LOOP; a.gain.value = g; s.connect(a).connect(music); return [s, a]; }; calm = mk(c, 1); full = mk(f, 0); const t = au.currentTime + .05; calm[0].start(t, .5); full[0].start(t, .5); } catch (e) { console.warn('music', e); } }
+  function buf(name) { if (bufs.has(name)) return bufs.get(name); let b = null; const q = fx(), e = q && q.idx[name], o = sounds(); if (e) { b = au.createBuffer(1, e[2], e[1]); const d = b.getChannelData(0); for (let i = 0; i < e[2]; i++) d[i] = q.data[e[0] + i] / 32768; } else { const z = o && o.idx['DS' + name]; if (z) { b = au.createBuffer(1, z[2], z[1]); const d = b.getChannelData(0); for (let i = 0; i < z[2]; i++) d[i] = (o.data[z[0] + i] - 128) / 128; } } bufs.set(name, b); return b; }
+  function fire(name, { o = null, g = 1, pan = 0, rate = 1, bus = fxg, at = 0, far = 0, keep = false } = {}) { const b = buf(name); if (!b || !au) return 0;
+    if (o && !keep) for (let i = live.length - 1; i >= 0; i--) if (live[i].o === o && live[i].bus === bus && live[i].end > au.currentTime + .05) { const l = live[i]; try { l.a.gain.setTargetAtTime(0, au.currentTime, .012); l.s.stop(au.currentTime + .08); } catch {} live.splice(i, 1); }
+    while (live.length > 26) { try { live.shift().s.stop(); } catch {} }
+    const s = au.createBufferSource(), a = au.createGain(), p = au.createStereoPanner(), t = au.currentTime + at; s.buffer = b; s.playbackRate.value = rate; a.gain.value = g; p.pan.value = pan; let c = s; if (far > .05) { const l = au.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = 9000 * Math.pow(1 - far, 1.6) + 900; c = s.connect(l); } c.connect(a).connect(p).connect(bus); s.start(t); live.push({ o, s, a, bus, end: t + b.duration / rate }); return b.duration / rate; }
+  // Between rounds and on the result page there is no sound at all: a short fade, then the audio engine sleeps until the next round.
+  let nap = 0; function hush() { if (!au) return; const t = au.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, .07); clearTimeout(nap); nap = setTimeout(() => { if (S) return; for (const l of live) try { l.s.stop(); } catch {} live.length = 0; au.suspend(); }, 450); }
+  function wake() { clearTimeout(nap); if (!au) return; au.resume(); const t = au.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(vol, t); }
+  const place = o => { const me = game().G.players[0].mo; if (!o || !me || o === me) return { g: 1, pan: 0, d: 0, far: 0 }; let x = o.x, y = o.y; if (x === undefined && o.soundorg) { x = o.soundorg.x; y = o.soundorg.y; } if (x === undefined) return { g: 1, pan: 0, d: 0, far: 0 }; const dx = (x - me.x) / F, dy = (y - me.y) / F, d = Math.hypot(dx, dy); return { g: d > 1300 ? 0 : dist(d), pan: Math.sin(yaw() - Math.atan2(dy, dx)) * .75, d, far: Math.min(1, d / 1300) }; };
+  const has = k => { const q = fx(); return q && q.idx[k]; };
+  // ---- what the simulation asks for
+  function play(o, id) { if (!au || !sounds()) return; const name = core().sfxName[id] || '', me = game().G.players[0].mo, w = place(o); if (!w.g) return; n++; const own = o === me, pl = o && o.player, hunter = pl && !own, at = { o, pan: w.pan, far: w.far };
+    if (has('pistol0')) {
+      if (name === 'PISTOL') { const mg = pl && pl.readyweapon === 3; hot = now; return void fire(mg ? 'mg' + n % 4 : 'pistol' + n % 3, { ...at, g: w.g * (own ? .72 : .8), rate: .97 + Math.random() * .06 }); }
+      if (name === 'SHOTGN') { hot = now; fire('sg' + n % 4, { ...at, g: w.g * .9, rate: .97 + Math.random() * .06 }); if (own) fire('pump', { g: .5, at: .42 }); return; }
+      if (name === 'DSHTGN') { hot = now; return void fire('ssg0', { ...at, g: w.g }); }
+      if (name === 'BAREXP' || name === 'RXPLOD') { hot = now; return void fire('boom0', { ...at, g: w.g, rate: name === 'RXPLOD' ? 1.15 : 1 }); }
+      const v = k => void fire(k, { ...at, g: w.g * .85, rate: own ? 1.06 : hunter ? .94 : .9 + Math.random() * .2, bus: voice });
+      if (name === 'PLPAIN') return v(pick(['h_pain0', 'h_pain1', 'h_gasp1', 'h_groan0'], n)); if (name === 'PLDETH' || name === 'PDIEHI') return v(own ? 'h_scream0' : pick(['h_death1', 'h_scream1'], n));
+      if (/^PODTH/.test(name)) return v(pick(['h_death1', 'h_death2', 'h_death0'], n)); if (name === 'POPAIN') return v(pick(['h_groan1', 'h_pain1', 'h_groan0'], n)); if (/^POSIT/.test(name)) { if (now - lastSight > 5) { lastSight = now; return v(pick(['h_contact', 'h_spotted'], n)); } return; } }
+    fire(name, { ...at, g: w.g * .6 }); }
+  // ---- what the fight looks like: shouts, Claude and the beat
+  let lastMove = null, hot = -99, lastSight = -99, lastCall = -99, lastClaude = -99, unseen = [], seenAt = [], hp = [], cried = [], still = 0, sx = 0, sy = 0, ci = 0, said = {};
+  function round() { S = { t: 0 }; wake(); now = 0; hot = lastSight = lastCall = -99; lastClaude = -99; unseen = []; seenAt = []; hp = []; cried = []; still = 0; said = {}; startMusic(); if (au) { music.gain.cancelScheduledValues(au.currentTime); music.gain.setTargetAtTime(mvol, au.currentTime, .6); } }
+  const claude = (k, gap = 14) => { if (!has('c_' + k) || now - lastClaude < gap || now - (said[k] ?? -99) < 40) return false; lastClaude = said[k] = now; const d = fire('c_' + k, { g: 1, bus: voice }); caption && LINES[k] && caption(LINES[k]); const t = au.currentTime; for (const [b, lo, hi] of [[music, mvol * .35, mvol], [fxg, .6, 1]]) { b.gain.cancelScheduledValues(t); b.gain.setTargetAtTime(lo, t, .05); b.gain.setTargetAtTime(hi, t + d, .25); } return true; };
+  const call = (k, m, g = .95) => { if (now - lastCall < 3.5 || now - lastClaude < 2.6) return false; lastCall = now; const w = place(m); if (w.g < .12) return false; fire('h_' + k, { o: m, pan: w.pan, far: w.far * .7, g: w.g * g, rate: .97, bus: voice, keep: true }); return true; };
+  function tick(over) { if (!au || !S) return; const g = game(), G = g.G, me = G.players[0].mo; now += 1 / 35; if (over || !me || g.n % 5) return; const D = 5 / 35, x = me.x / F, y = me.y / F;
+    if (Math.hypot(x - sx, y - sy) > 48) { sx = x; sy = y; still = 0; } else still += D; let any = false, behind = false, two = g.slots.length > 1;
+    g.slots.forEach((k, i) => { const p = G.players[k], m = p.mo; if (!m || m.health <= 0) { unseen[i] = 9; hp[i] = 0; cried[i] = false; return; } const see = g.sight(m), w = place(m); if (hp[i] === undefined || hp[i] <= 0) hp[i] = p.health;
+      if (see) { any = true; if ((unseen[i] ?? 9) > 4) call(two && i ? 'spotted' : pick(['contact', 'spotted'], ci++), m); unseen[i] = 0; if (w.d < 260 && !cried[i] && p.health < 60 && call('cry', m)) cried[i] = true; }
+      else { unseen[i] = (unseen[i] ?? 9) + D; if (unseen[i] > 5 && unseen[i] < 12 && w.d < 800 && Math.hypot(m.momx, m.momy) / F > 2 && now - lastCall > 11) call('moving', m); const a = Math.atan2((m.y - me.y), (m.x - me.x)) - yaw(); if (Math.cos(a) < -.2 && w.d < 600) behind = true; }
+      if (two && p.health < 45 && hp[i] >= 45) call('cover', m); hp[i] = p.health; });
+    if (g.said && g.said !== lastMove) { lastMove = g.said; if (g.said[1] === 'push') call('moving', G.players[g.said[0]].mo); }   // you hear him before a push
+    if (now > 2.2 && !said.hide) claude('hide', 0); else if (still > 4.5) { if (claude(ci++ % 2 ? 'prey' : 'stand', 12)) still = 0; } else if (behind && now > 12) claude('turn', 18);
+    if (any) hot = Math.max(hot, now - 2); if (full) { const h = now - hot < 5 ? 1 : 0, t = au.currentTime; full[1].gain.setTargetAtTime(h, t, h ? .15 : 1.2); calm[1].gain.setTargetAtTime(1 - h, t, h ? .15 : 1.2); } }
+  return { ctx, play, round, tick, quiet(v) { if (!au || !v && !S) return; if (v) au.suspend(); else au.resume(); }, end() { S = null; hush(); }, stop() { S = null; hush(); },
+    get vol() { return vol; }, set vol(v) { ls('vol', vol = v); if (master && S) { master.gain.cancelScheduledValues(au.currentTime); master.gain.setValueAtTime(v, au.currentTime); } }, get mvol() { return mvol; }, set mvol(v) { ls('mvol', mvol = v); if (music) { music.gain.cancelScheduledValues(au.currentTime); music.gain.setTargetAtTime(v, au.currentTime, .05); } }, get log() { return { now, lastClaude, lastCall, said, hot, live: live.length, state: au && au.state, music: !!full }; }, get au() { return au; }, get master() { return master; } }; }

@@ -721,6 +721,9 @@ export function P_DamageMobj(target: mobj_t, inflictor: mobj_t | null, source: m
     const sideA = (m: mobj_t) => hs(m) || (!m.player);
     if (sideA(source) && sideA(target) && (hs(source) || hs(target)))
       return;
+    // 3D game only: monsters of one squad do not hurt each other either (barrels still explode)
+    if ((G as any).squad && !source.player && !target.player && source.flags & C.MF_COUNTKILL && target.flags & C.MF_COUNTKILL)
+      return;
   }
 
   if (target.flags & C.MF_SKULLFLY) {
