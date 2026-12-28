@@ -3,3 +3,4 @@ web/g3d/dist/
 upstream/
 oracle/build/
 oracle/wad/*.wad
+/functions/

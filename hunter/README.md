@@ -22,7 +22,7 @@ In a first test, Claude directed the monsters against a scripted player, 100 gam
 
 The original C source is not copied here. Get it from https://github.com/id-Software/DOOM (commit a77dfb96cb91780ca334d0d4cfd86957558007e0) into `upstream/doom`.
 
-The server that talks to Claude and keeps the scores is not included. The game asks it for orders over HTTP. Without it, the game runs and the hunter follows his built-in plan.
+The server that talks to Claude and keeps the scores is not included. It plays every finished round again from the key presses (`web/g3d/src/replay.js`) and counts only its own result. The game asks it for orders over HTTP. Without it, the game runs and the hunter follows his built-in plan.
 
 ## Build the game
 Needs Node 22 or later and Python 3.
